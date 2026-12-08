@@ -9,7 +9,24 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- ADICIONAR HEADER -->
+    <!-- HEADER -->
+     <header class="sticky-top">
+        <nav class="container navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
+                    <img src="assets/logo.png" alt="Logo Burguer PRO" style="height: 48px;">
+                    BURGUER PRO 
+                </a>
+
+                <button class="btn btn-danger rounded-5">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-bag-check-fill fs-5"></i>
+                        <span class="d-none d-sm-inline fw-semibold">Pedidos</span> <!-- ADICIONAR FUNCIONALIDADE MODAL OU PAGINA CARRINHO PEDIDOS-->
+                    </a>
+                </button>
+            </div>
+        </nav>
+    </header>
 
     <!-- ADICIONAR MAIN
             ADICIONAR  SECTION PROMOÇÃO PRINCIPAL
@@ -18,7 +35,20 @@
             ADICIONAR PEQUENO MENU PARA CATALOGO
             DEMAIS SECTIONS DE LANCHES -->
 
-    <!-- ADICIONAR FOOTER -->
+    <!-- FOOTER -->
+     <footer class="bg-danger p-4">
+        <div class="container">
+            <div class="d-flex flex-column align-items-center text-center">
+                <h2 class="fw-bold mb-4">Bateu a fome?</h2>
+                <small class="mb-4 fw-semibold">Aberto das 09h ás 00h <br> Rua Algodão Branco, nº 123, Bairro Goloseimas</small>
+                <button class="btn btn-warning rounded-pill mb-5">
+                    <a class="nav-link" href="#">Pedir no WhatsApp</a>
+                </button>
+
+                <small>Burguer Pro - 2026. Todos os direitos reservados</small>
+            </div>
+        </div>
+     </footer>
 
 
     <script src="script.js"></script>
