@@ -6,6 +6,8 @@ header {
     background-color: #FFF4DE;;
 }
 
-nav button {
-   
+
+.burger-img {
+  height: 200px;
+  object-fit: cover;
 }

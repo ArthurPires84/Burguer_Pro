@@ -1,0 +1,19 @@
+
+{
+  "name": "catalogo-burgers",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "jest"
+  }
+}
+
+  {
+    "id": "the-gramercy-tavern-burger-4-pack",
+    "img": "https://imgix.net",
+    "name": "Gramercy Tavern",
+    "dsc": "The Gramercy Tavern Burger - 4 Pack",
+    "price": 99,
+    "rate": 5,
+    "country": "New York, NY"
+  },
+
