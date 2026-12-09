@@ -6,6 +6,23 @@ header {
     background-color: #FFF4DE;;
 }
 
-nav button {
-   
+h1 {
+    color: #2A170F;
+}
+
+.desc {
+    color: #6B4F40;
+}
+
+h1 span {
+    color: #C8201A;
+}
+
+footer {
+    background-color: #C8201A;
+    color: #FFFFFF;
+}
+
+footer button {
+    background-color: #FFC531 !important;
 }
