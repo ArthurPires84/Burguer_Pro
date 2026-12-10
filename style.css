@@ -1,3 +1,4 @@
+/********************** COLORAÇÃO DE PEQUENOS DETALHES DA PAGINA ***************************/
 body {
     background-color: #FFF4DE;
 }
@@ -26,6 +27,8 @@ h1 span {
     color: #000000 !important;
 }
 
+/********************** FOOTER ***************************/
+
 footer {
     background-color: #C8201A;
 
@@ -39,24 +42,28 @@ footer button:hover {
     background-color: #f3b310 !important;
 }
 
+/********************** MODULAÇÃO DOS CARDS EM FAVORITOS E CARDAPIO ***************************/
+
 /* grid responsivo */
-#lista-produtos {
+#lista-produtos, #lista-cardapio {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
 }
 
 @media (max-width: 991px) {
-  #lista-produtos {
+  #lista-produtos, #lista-cardapio {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 600px) {
-  #lista-produtos {
+  #lista-produtos, #lista-cardapio {
     grid-template-columns: 1fr;
   }
 }
+
+/********************** DETALHES DOS CARDS DA PAGINA ***************************/
 
 .card-produto {
   min-height: 165px;
@@ -138,4 +145,43 @@ footer button:hover {
 
 .card-produto small {
     color: #6B4F40;
+}
+
+
+/********************** SECTION CARDAPIO ***************************/
+
+.busca-burguer {
+  background-color: #ffffff;
+  border: 2px solid #e5d5bc; /* Borda discreta combinando com o fundo creme */
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+/* INPUT Deixa a borda vermelha quando o usuário clica para digitar */
+.busca-burguer:focus-within {
+  border-color: #C8201A;
+  box-shadow: 0 0 0 0.25rem rgba(200, 32, 26, 0.2) !important;
+}
+
+/* Remove a sombra azul nativa do Bootstrap no input */
+.busca-burguer .form-control:focus {
+  box-shadow: none;
+  outline: none;
+  border: none;
+  background-color: #ffffff;
+}
+
+.busca-burguer .form-control::placeholder {
+  color: #9c8273;
+}
+
+.busca-burguer .btn-buscar {
+  background-color: #C8201A !important;
+  color: #ffffff;
+  border: none;
+}
+
+.busca-burguer .btn-buscar:hover {
+  color: #000000;
 }
