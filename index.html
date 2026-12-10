@@ -47,40 +47,46 @@
                 </button>
             </div>
 
-                <!-- div responsiva imagem da promoção principal do site ///// TRANSFORMAR EM CARROSSEL ///// -->
-                <div id="carouselExampleIndicators" class="carousel slide col-12 col-lg-6 mt-3">
-                    <div class="carousel-indicators">
-                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                        <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                    </div>
-                    <div class="carousel-inner rounded-5">
-                        <div class="carousel-item active">
-                            <img src="assets/promocao.jpg" class="d-block w-100" alt="Promoção triplo cheeseburguer 29,90">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/promocao2.jpg" class="d-block w-100" alt="Promoção duplo crispy bacon 26,90">
-                        </div>
-                        <div class="carousel-item">
-                            <img src="assets/promocao3.jpg" class="d-block w-100" alt="Promoção duplo smash burguer 19,90">
-                        </div>
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
+            <!-- div responsiva imagem da promoção principal do site -->
+            <div id="carouselExampleIndicators" class="carousel slide col-12 col-lg-6 mt-3">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
                 </div>
-            </section>
+                <div class="carousel-inner rounded-5">
+                    <div class="carousel-item active">
+                        <img src="assets/promocao.jpg" class="d-block w-100" alt="Promoção triplo cheeseburguer 29,90">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/promocao2.jpg" class="d-block w-100" alt="Promoção duplo crispy bacon 26,90">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="assets/promocao3.jpg" class="d-block w-100" alt="Promoção duplo smash burguer 19,90">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </section>
 
-            <!-- ADICIONAR SECTION DESTAQUES MAIS COMPRADOS
+        <!-- SECTION DESTAQUES MAIS COMPRADOS -->
+        <section class="container mb-5 catalogo-section">
+            <h2 class="mt-5 mb-5" style="color: #2A170F">Os favoritos</h2>
+            <!-- O JS vai injetar os cards aqui dentro -->
+            <div id="lista-produtos" class="row justify-content-center gap-4 lista-produtos"></div>
+        </section>
 
-            ADICIONAR PEQUENO MENU PARA CATALOGO
+            <!--ADICIONAR PEQUENO MENU PARA CATALOGO
             DEMAIS SECTIONS DE LANCHES -->
     </main>
+
 
     <!-- FOOTER -->
      <footer class="p-4 mt-5">
@@ -97,7 +103,7 @@
         </div>
      </footer>
 
-
+    <script type="module" src="catalogo.js"></script>
     <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
