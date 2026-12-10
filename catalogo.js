@@ -31,7 +31,7 @@ function renderizarProdutos(lista) {
   container.innerHTML = '';
 
   // percorre cada item da lista usando .map() e junta tudo com .join('')
-  const htmlGerado = lista.slice(0,5).map(produto => {
+  const htmlGerado = lista.slice(0,20).map(produto => {
     return `
       <div class="col-lg-2 text-center card-produto">
         <img src="${produto.thumbnail}" alt="${produto.title}" class="w-100 rounded-5 mb-3">
