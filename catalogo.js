@@ -1,75 +1,53 @@
-const URL_API = 'https://burguerpro-api.onrender.com/products';
+// seleciona o elemento do HTML
+const container = document.getElementById('lista-produtos');
 
-// Converte o formato da API para o formato do seu código
-function adaptarItem(item) {
-  return {
-    id: item.id,
-    nome: item.title,
-    descricao: item.description,
-    preco: Number(item.price),
-    imagem: item.thumbnail
-  };
-}
-
-// Busca os dados na API
-export async function buscarHamburgueres() {
-  const resposta = await fetch(URL_API);
-  if (!resposta.ok) throw new Error('Erro ' + resposta.status);
-  const dados = await resposta.json();
-  return dados.products.map(adaptarItem);
-}
-
-// 2. Função pura que formata o preço (fácil de testar)
-export function formatarPreco(valor) {
-  return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-}
-
-// 3. Função que cria o elemento HTML de um card
-export function criarCardHamburguer(burger) {
-  const article = document.createElement('article');
-  article.className = 'burger-card';
-  article.dataset.id = burger.id;
-  
-  // Útil para eventos de clique e testes
-
-  article.innerHTML = `
-    <img src="${burger.imagem}" alt="${burger.nome}" class="burger-img">
-    <div class="burger-info">
-      <h3>${burger.nome}</h3>
-      <p class="descricao">${burger.descricao}</p>
-      <div class="burger-footer">
-        <span class="preco">${formatarPreco(burger.preco)}</span>
-        <button class="btn btn-danger" data-id="${burger.id}">Adicionar</button>
-      </div>
-    </div>
-  `;
-
-  return article;
-}
-
-// 4. Função que renderiza a lista na tela
-export function renderizarCatalogo(lista, container) {
-  if (!container) return;
-  
-  container.innerHTML = ''; // Limpa antes de renderizar (útil para filtros)
-  lista.forEach(burger => {
-    const card = criarCardHamburguer(burger);
-    container.appendChild(card);
-  });
-}
-
-// Inicialização na página real
-document.addEventListener('DOMContentLoaded', async () => {
-  const grid = document.getElementById('catalogo-grid');
-  if (!grid) return;
-
-  grid.innerHTML = '<p>Carregando...</p>';
-
+//função assíncrona para buscar os dados
+async function carregarProdutos() {
   try {
-    const lista = await buscarHamburgueres();
-    renderizarCatalogo(lista, grid);
+    // faz a requisição para a API
+    const resposta = await fetch('https://burguerpro-api.onrender.com/products');
+
+    // Verifica se a requisição deu certo
+    if (!resposta.ok) {
+      throw new Error('Erro ao buscar dados na API');
+    }
+
+    // converte a resposta para objeto JS (JSON)
+    const dados = await resposta.json();
+
+    // chama a função que monta o html passando a lista de itens
+    renderizarProdutos(dados.products);
+
   } catch (erro) {
-    console.error('Falha ao carregar a API:', erro);
-    renderizarCatalogo(hamburgueresReserva, grid);
+    console.error('Falha', erro);
+    container.innerHTML = '<p>Não foi possível carregar os itens.</p>';
   }
-});
+}
+
+// função para modelar os dados no HTML (CARDS)
+
+function renderizarProdutos(lista) {
+  // limpa o contaner  antes de adicioner, vai servir mais tarde para catalogos
+  container.innerHTML = '';
+
+  // percorre cada item da lista usando .map() e junta tudo com .join('')
+  const htmlGerado = lista.slice(0,5).map(produto => {
+    return `
+      <div class="col-lg-2 text-center card-produto">
+        <img src="${produto.thumbnail}" alt="${produto.title}" class="w-100 rounded-5 mb-3">
+        <p class="card-titulo fw-bold">${produto.title}</p>
+        <small class="card-desc">${produto.description}</small>
+        <div class="card-buy">
+          <p class="fw-bold text-success">R$ ${produto.price.toFixed(2)}</p>
+          <button class="btn rounded-pill">Adicionar ao carrinho</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // injeta todo o html de umz vez dentro do container
+  container.innerHTML = htmlGerado;
+}
+
+// executa a função ao carregar a página
+carregarProdutos();

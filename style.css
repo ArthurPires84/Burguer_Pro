@@ -6,10 +6,48 @@ header {
     background-color: #FFF4DE;;
 }
 
-
-.burger-img {
-  height: 200px;
-  object-fit: cover;
+.card-titulo {
+    display: -webkit-box;
+    -webkit-line-clamp: 1; /* define o limite de 1 linhas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
+/* Estado normal: display block para aceitar altura e margens zeradas */
+.card-produto .card-desc {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-bottom: 0;
+  transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.3s ease;
+}
 
+/* Quando o mouse entra no card: abre espaço e empurra o preço/botão */
+.card-produto:hover .card-desc {
+  max-height: 150px;
+  opacity: 1;
+  margin-top: 8px;
+  margin-bottom: 1rem; /* Substitui o mb-3 */
+}
+
+.card-produto:hover .card-titulo {
+    -webkit-line-clamp: 2; /* define o limite de 2 linhas ao passar o mouse por cima */
+}
+
+.card-produto button {
+    background-color: #FFC531;
+}
+
+.card-produto button:hover {
+    background-color: #f7ba1f;
+}
+
+.card-produto P {
+    color: #6B4F40;
+}
+
+.card-produto small {
+    color: #6B4F40;
+}
