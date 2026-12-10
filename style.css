@@ -6,63 +6,71 @@ header {
     background-color: #FFF4DE;;
 }
 
-h1 {
-    color: #2A170F;
+header button a:hover {
+    color: #000000 !important;
 }
 
-.desc {
-    color: #6B4F40;
+h1 {
+    color: #2A170F;
 }
 
 h1 span {
     color: #C8201A;
 }
 
+.desc {
+    color: #6B4F40;
+}
+
+.promocao-princ .button-pedido a:hover {
+    color: #000000 !important;
+}
+
 footer {
     background-color: #C8201A;
-    color: #FFFFFF;
+
 }
 
 footer button {
     background-color: #FFC531 !important;
 }
 
-.card-titulo {
-    display: -webkit-box;
-    -webkit-line-clamp: 1; /* define o limite de 1 linhas */
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
+footer button:hover {
+    background-color: #f3b310 !important;
 }
 
-/* Estado normal: display block para aceitar altura e margens zeradas */
-.card-produto .card-desc {
-  display: block;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  margin-bottom: 0;
-  transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.3s ease;
+.card-produto {
+  width: calc((100% - 3rem) / 3); /* 3 cards, descontando 2 gaps de 1.5rem (gap-4) */
+  min-height: 220px;
 }
 
-/* Quando o mouse entra no card: abre espaço e empurra o preço/botão */
-.card-produto:hover .card-desc {
-  max-height: 150px;
-  opacity: 1;
-  margin-top: 8px;
-  margin-bottom: 1rem; /* Substitui o mb-3 */
+/* tablet: 2 por linha */
+@media (max-width: 991px) {
+  .card-produto { width: calc((100% - 1.5rem) / 2); }
 }
 
-.card-produto:hover .card-titulo {
-    -webkit-line-clamp: 2; /* define o limite de 2 linhas ao passar o mouse por cima */
+/* celular: 1 por linha */
+@media (max-width: 575px) {
+  .card-produto { width: 100%; }
+}
+
+.card-produto .btn {
+  white-space: nowrap;
+  line-height: 1.2;
 }
 
 .card-produto button {
-    background-color: #FFC531;
+    background-color: #C8201A;
+    color: #FFFFFF;
 }
 
 .card-produto button:hover {
-    background-color: #f7ba1f;
+    background-color: #da1811;
+    color: #000000;
+}
+
+.card-produto button:active {
+    background-color: #ff0800 !important;
 }
 
 .card-produto P {
