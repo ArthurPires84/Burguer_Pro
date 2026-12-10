@@ -43,7 +43,7 @@
 
                     <!-- botão para fazer pedido -->
                 <button class="btn rounded-pill button-pedido" style="background-color: #C8201A;">
-                    <a class="nav-link fw-semibold" href="#" style="color: #FFFFFF;">Fazer meu pedido</a>
+                    <a class="nav-link fw-semibold" href="https://wa.me" target="_blank" style="color: #FFFFFF;"><i class="bi bi-whatsapp"></i> Fazer pedido</a>
                 </button>
             </div>
 
@@ -78,15 +78,20 @@
 
 <hr class="mt-5">
 
-        <!-- SECTION DESTAQUES MAIS COMPRADOS -->
+        <!-- SECTION DESTAQUES FAVORITOS -->
         <section class="catalogo-section">
             <h2 class="mt-5 mb-5" style="color: #2A170F">Os favoritos</h2>
             <!-- O JS vai injetar os cards aqui dentro -->
-            <div id="lista-produtos" class="d-flex flex-wrap justify-content-center gap-4 lista-produtos"></div>
+            <div id="lista-produtos" class="lista-produtos"></div>
         </section>
 
-            <!--ADICIONAR PEQUENO MENU PARA CATALOGO
-            DEMAIS SECTIONS DE LANCHES -->
+            <!--ADICIONAR PEQUENO MENU PARA CATALOGO -->
+        <section class="catalogo-section">
+            <h2 class="mt-5 mb-5" style="color: #2A170F">Cardápio</h2>
+            <!-- O JS vai injetar os cards aqui dentro -->
+            <div id="lista-cardapio" class="lista-cardapio"></div>
+        </section>
+
     </main>
 
 
@@ -105,7 +110,7 @@
         </div>
      </footer>
 
-    <script type="module" src="catalogo.js"></script>
+    <script type="module" src="favoritos.js"></script>
     <script src="script.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>

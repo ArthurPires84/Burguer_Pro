@@ -30,19 +30,25 @@ function renderizarProdutos(lista) {
   // limpa o contaner  antes de adicioner, vai servir mais tarde para catalogos
   container.innerHTML = '';
 
+  const itensAleatorios = [...lista]
+    .sort(() => Math.random() -0.5)
+    .slice(0, 3);
+
   // percorre cada item da lista usando .map() e junta tudo com .join('')
-  const htmlGerado = lista.slice(0,3).map(produto => {
+  const htmlGerado = itensAleatorios.map(produto => {
     return `
-      <div class="card col-lg-4 col-md-9 col-sm-12 d-flex flex-row card-produto bg-light p-3 rounded-5">
-        <div class="card-buy col-6 d-flex flex-column pe-3">
-          <h5 class="card-titulo fw-bold">${produto.title}</h5>
-          <small class="card-desc">${produto.description}</small>
-          <div class="d-flex mt-auto align-items-center pt-2">
-            <p class="text-success me-3 mb-0">R$ ${produto.price.toFixed(2)}</p>
-            <button class="btn btn-sm rounded-pill">+ Adicionar</button>
+      <div class="card d-flex flex-row card-produto bg-light border-0 shadow-sm p-3 rounded-4 align-items-center justify-content-between">
+        <div class="card-buy d-flex flex-column justify-content-between pe-3 flex-grow-1">
+          <div>
+            <h5 class="card-titulo fw-bold mb-1">${produto.title}</h5>
+            <small class="card-desc d-block mb-2">${produto.description}</small>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mt-auto pt-1">
+            <p class="preco fw-bold mb-0">R$ ${produto.price.toFixed(2)}</p>
+            <button class="btn btn-sm rounded-pill px-3">+ Adicionar</button>
           </div>
         </div>
-        <div class="col-6">
+        <div class="card-img-box flex-shrink-0">
           <img src="${produto.thumbnail}" alt="${produto.title}" class="w-100 rounded-4">
         </div>
       </div>
