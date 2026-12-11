@@ -7,7 +7,7 @@ header {
     background-color: #212529;;
 }
 
-<<<<<<< HEAD
+
 header button a:hover {
     color: #000000 !important;
 }
@@ -185,12 +185,4 @@ footer button:hover {
 
 .busca-burguer .btn-buscar:hover {
   color: #000000;
-=======
-
-#logo-text {
-    font-family: 'Fantasy', sans-serif;
-    font-size: 2rem;
-    color: #FFFFFF;
-    margin-top: 10px;
->>>>>>> header-footer
 }
