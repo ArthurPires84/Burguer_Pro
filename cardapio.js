@@ -2,8 +2,17 @@
 const container = document.getElementById('lista-cardapio');
 const inputBusca = document.getElementById('campo-busca');
 const botaoBusca = document.getElementById('button-addon');
+const btnCategoriaTexto = document.getElementById('btn-categoria-texto');
+const listaCategorias = document.getElementById('lista-categorias'); // NOVO
 
 let todosProdutos = [];
+let categoriaSelecionada = 'Todas'; // NOVO
+
+// função auxiliar para deixar apenas a primeira letra maiúscula
+function primeiraLetraMaiuscula(texto) {
+  if (!texto) return '';
+  return texto.charAt(0).toUpperCase() + texto.slice(1).toLowerCase();
+}
 
 //função assíncrona para buscar os dados
 async function carregarCardapio() {
@@ -22,6 +31,9 @@ async function carregarCardapio() {
     // salva a lista completa na memória
     todosProdutos = dados.products;
 
+    // preenche o dropdown de categorias com os dados da API (NOVO)
+    gerarCategorias(todosProdutos);
+
     // chama a função que monta o html passando a lista de itens
     renderizarCardapio(todosProdutos);
 
@@ -31,15 +43,43 @@ async function carregarCardapio() {
   }
 }
 
-// função para modelar os dados no HTML (CARDS)
 
+// monta a lista de categorias no dropdown a partir da API
+function gerarCategorias(produtos) {
+  const categoriasUnicas = ['Todas', ...new Set(produtos.map(p => p.category).filter(Boolean))];
+  listaCategorias.innerHTML = '';
+
+  categoriasUnicas.forEach(cat => {
+    const li = document.createElement('li');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dropdown-item';
+    btn.textContent = primeiraLetraMaiuscula(cat);
+
+    btn.addEventListener('click', () => {
+      categoriaSelecionada = cat;
+      btnCategoriaTexto.textContent = cat === 'Todas' ? 'Escolha uma categoria' : primeiraLetraMaiuscula(cat);
+      filtrarCardapio();
+    });
+
+    li.appendChild(btn);
+    listaCategorias.appendChild(li);
+  });
+}
+
+// função para modelar os dados no HTML (CARDS)
 function renderizarCardapio(lista) {
-  // limpa o contaner  antes de adicioner, vai servir mais tarde para catalogos
+  // limpa o contaner antes de adicioner, vai servir mais tarde para catalogos
   container.innerHTML = '';
 
+  if (lista.length === 0) {
+    container.innerHTML = '<p class="text-muted">Nenhum item encontrado.</p>';
+    return;
+  }
+
   const itensAleatorios = [...lista]
-    .sort(() => Math.random() -0.5)
-    .slice(0, 45);
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 15);
 
   // percorre cada item da lista usando .map() e junta tudo com .join('')
   const htmlGerado = itensAleatorios.map(produto => {
@@ -70,17 +110,16 @@ function renderizarCardapio(lista) {
 function filtrarCardapio() {
   const termo = inputBusca.value.toLowerCase().trim();
 
-  // se o campo estiver vazio, volta a mostrar os 45 itens aleatorios
-  if(termo === '') {
-    renderizarCardapio(itensAleatorios);
-    return;
-  }
-
-  // filtra procurando no título OU na descrição
+  // filtra procurando pela categoria selecionada E pelo título/descrição
   const filtrados = todosProdutos.filter(produto => {
     const titulo = produto.title.toLowerCase();
     const descricao = produto.description.toLowerCase();
-    return titulo.includes(termo) || descricao.includes(termo);
+    const categoria = (produto.category || '').toLowerCase();
+
+    const bateCategoria = categoriaSelecionada === 'Todas' || categoria === categoriaSelecionada.toLowerCase();
+    const bateBusca = termo === '' || titulo.includes(termo) || descricao.includes(termo);
+
+    return bateCategoria && bateBusca;
   });
 
   renderizarCardapio(filtrados);
