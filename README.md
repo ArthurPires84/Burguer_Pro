@@ -11,7 +11,8 @@ Projeto de um site de venda de uma lancheria, um protótipo de e-commerce que po
 - **Filtros por Categoria** → O usuário pode filtrar os produtos por categorias disponíveis na loja.
 - **Carrinho de Compras** → Adição e remoção de produtos no carrinho, controle de quantidades e cálculo automático do valor total.
 - **Pagamento via QR Code** → Geração de QR Code com os dados da transação.  
-- **Integração com APIs** →   
+- **Integração com APIs** →   APIS para integração de produtos fictícios da loja.
+- **Aplicação de Testes** → Testes de verificação e validação das funcionalidades do código.
 
 ---
 
@@ -27,6 +28,7 @@ Projeto de um site de venda de uma lancheria, um protótipo de e-commerce que po
 
 ### Outras ferramentas  
 - **GitHub** → controle de versão e hospedagem do repositório  
+- **JEST** → Testes para o site.
 
 ---
 

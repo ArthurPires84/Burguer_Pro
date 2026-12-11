@@ -1,3 +1,4 @@
+/********************** COLORAÇÃO DE PEQUENOS DETALHES DA PAGINA ***************************/
 body {
     background-color: #FFF4DE;
 }
@@ -6,10 +7,190 @@ header {
     background-color: #212529;;
 }
 
-
+/******Tamanho e estilo do logo da pagina******/
 #logo-text {
     font-family: 'Fantasy', sans-serif;
     font-size: 2rem;
     color: #FFFFFF;
     margin-top: 10px;
+}
+
+header button a:hover {
+    color: #000000 !important;
+}
+
+h1 {
+    color: #2A170F;
+}
+
+h1 span {
+    color: #C8201A;
+}
+
+.desc {
+    color: #6B4F40;
+}
+
+.promocao-princ .button-pedido a:hover {
+    color: #000000 !important;
+}
+
+/********************** FOOTER ***************************/
+
+footer {
+    background-color: #C8201A;
+
+}
+
+footer button {
+    background-color: #FFC531 !important;
+}
+
+footer button:hover {
+    background-color: #f3b310 !important;
+}
+
+/********************** MODULAÇÃO DOS CARDS EM FAVORITOS E CARDAPIO ***************************/
+
+/* grid responsivo */
+#lista-produtos, #lista-cardapio {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 991px) {
+  #lista-produtos, #lista-cardapio {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  #lista-produtos, #lista-cardapio {
+    grid-template-columns: 1fr;
+  }
+}
+
+/********************** DETALHES DOS CARDS DA PAGINA ***************************/
+
+.card-produto {
+  min-height: 165px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-produto:hover {
+  transform: translateY(-3px);
+}
+
+/* tamanho fixo da imagem*/
+.card-img-box {
+  width: 115px;
+  height: 115px;
+}
+
+.card-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* limita descrição a 2 linhas para manter todos os cards alinhados */
+.card-titulo {
+  font-size: 1rem;
+  color: #2A170F;
+}
+
+.card-desc {
+  color: #6B4F40;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-produto .preco {
+  color: #1e7e34;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ajustes para telas bem pequenas (celular) */
+@media (max-width: 420px) {
+  .card-img-box {
+    width: 90px;
+    height: 90px;
+  }
+
+  .card-titulo {
+    font-size: 0.92rem;
+  }
+
+  .card-produto .btn {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+  }
+}
+
+.card-produto button {
+    background-color: #C8201A;
+    color: #FFFFFF;
+}
+
+.card-produto button:hover {
+    background-color: #da1811;
+    color: #000000;
+}
+
+.card-produto button:active {
+    background-color: #ff0800 !important;
+}
+
+.card-produto P {
+    color: #6B4F40;
+}
+
+.card-produto small {
+    color: #6B4F40;
+}
+
+
+/********************** SECTION CARDAPIO ***************************/
+
+.busca-burguer {
+  background-color: #ffffff;
+  border: 2px solid #e5d5bc; /* Borda discreta combinando com o fundo creme */
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+/* INPUT Deixa a borda vermelha quando o usuário clica para digitar */
+.busca-burguer:focus-within {
+  border-color: #C8201A;
+  box-shadow: 0 0 0 0.25rem rgba(200, 32, 26, 0.2) !important;
+}
+
+/* Remove a sombra azul nativa do Bootstrap no input */
+.busca-burguer .form-control:focus {
+  box-shadow: none;
+  outline: none;
+  border: none;
+  background-color: #ffffff;
+}
+
+.busca-burguer .form-control::placeholder {
+  color: #9c8273;
+}
+
+.busca-burguer .btn-buscar {
+  background-color: #C8201A !important;
+  color: #ffffff;
+  border: none;
+}
+
+.busca-burguer .btn-buscar:hover {
+  color: #000000;
+
 }
