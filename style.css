@@ -3,9 +3,13 @@ body {
 }
 
 header {
-    background-color: #FFF4DE;;
+    background-color: #212529;;
 }
 
-nav button {
-   
+
+#logo-text {
+    font-family: 'Fantasy', sans-serif;
+    font-size: 2rem;
+    color: #FFFFFF;
+    margin-top: 10px;
 }
