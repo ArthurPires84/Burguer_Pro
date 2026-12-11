@@ -37,6 +37,30 @@ h1 span {
     color: #000000 !important;
 }
 
+.btn-categorias {
+  background-color: #C8201A;
+  color: #FFFFFF;
+}
+
+.btn-categorias:hover {
+  background-color: #C8201A;
+  color: #000000;
+}
+
+#lista-categorias {
+  background-color: #C8201A !important;
+  color: #FFF4DE;
+}
+
+#lista-categorias .dropdown-item {
+  color: #FFFFFF;
+}
+
+#lista-categorias .dropdown-item:hover {
+  background-color: #FFC531 !important;
+  color: #000000;
+}
+
 /********************** FOOTER ***************************/
 
 footer {
@@ -55,20 +79,20 @@ footer button:hover {
 /********************** MODULAÇÃO DOS CARDS EM FAVORITOS E CARDAPIO ***************************/
 
 /* grid responsivo */
-#lista-produtos, #lista-cardapio {
+#lista-produtos, #lista-cardapio, #lista-recomendados {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
 }
 
 @media (max-width: 991px) {
-  #lista-produtos, #lista-cardapio {
+  #lista-produtos, #lista-cardapio, #lista-recomendados {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 600px) {
-  #lista-produtos, #lista-cardapio {
+  #lista-produtos, #lista-cardapio, #lista-recomendados {
     grid-template-columns: 1fr;
   }
 }

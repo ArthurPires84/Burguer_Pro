@@ -97,14 +97,31 @@
             <div id="lista-produtos" class="lista-produtos"></div>
         </section>
 
-        <!--ADICIONAR PEQUENO MENU PARA CATALOGO -->
+        <!-- SECTION RECOMENDADOS PARA VOCÊ-->
+        <section>
+            <h2 class="mt-5 mb-5" style="color: #2A170F">Recomendados para você</h2>
+            <!-- O JS vai injetar os cards aqui dentro -->
+            <div id="lista-recomendados" class="lista-recomendados"></div>
+        </section>
+
+        <!-- SECTION CARDAPIO -->
         <section class="cardapio-section">
             <h2 class="mt-5 mb-5" style="color: #2A170F">Cardápio</h2>
-            <div class="input-group busca-burguer shadow-sm rounded-pill mb-3" style="max-width: 350px; width: 100%;">
-                <input placeholder="Buscar lanche..." type="text" class="form-control" id="campo-busca"
-                    aria-label="Buscar lanche" aria-describedby="button-addon">
-                <button class="btn btn-buscar theme-secondary input-group-btn" type="button" id="button-addon"><i
-                        class="bi bi-search"></i></button>
+
+            <div class="d-flex flex-column justify-content-between flex-md-row align-items-stretch align-items-md-center mb-2">
+                <!-- CAMPO DE BUSCA -->
+                <div class="input-group busca-burguer shadow-sm rounded-pill mb-3" style="max-width: 350px; width: 100%;">
+                    <input placeholder="Buscar lanche..." type="text" class="form-control" id="campo-busca" aria-label="Buscar lanche" aria-describedby="button-addon">
+                    <button class="btn btn-buscar theme-secondary input-group-btn" type="button" id="button-addon"><i class="bi bi-search"></i></button>
+                </div>
+
+                <!--  LISTA DE CATEGORIAS -->
+                <div class="btn-group mb-2">
+                    <button id="btn-categoria-texto" type="button" class="btn btn-categorias dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                        Todas as categorias
+                    </button>
+                    <ul id="lista-categorias" class="dropdown-menu"></ul>
+                </div>
             </div>
             <!-- O JS vai injetar os cards aqui dentro -->
             <div id="lista-cardapio" class="lista-cardapio"></div>
@@ -163,9 +180,10 @@
 </div> 
 
 
+    <script type="module" src="recomendados.js"></script>
     <script type="module" src="favoritos.js"></script>
     <script type="module" src="cardapio.js"></script>
-    <script src="script.js"></script>
+    <script type="module" src="carinho.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         crossorigin="anonymous"></script>
