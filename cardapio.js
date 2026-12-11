@@ -5,7 +5,7 @@ const botaoBusca = document.getElementById('button-addon');
 
 let todosProdutos = [];
 
-//função assíncrona para buscar os dados
+// função assíncrona para buscar os dados
 async function carregarCardapio() {
   try {
     // faz a requisição para a API
@@ -19,8 +19,9 @@ async function carregarCardapio() {
     // converte a resposta para objeto JS (JSON)
     const dados = await resposta.json();
 
-    // salva a lista completa na memória
+    // salva a lista completa na memória e expõe para o script.js
     todosProdutos = dados.products;
+    window.produtosCardapio = todosProdutos;
 
     // chama a função que monta o html passando a lista de itens
     renderizarCardapio(todosProdutos);
@@ -32,13 +33,12 @@ async function carregarCardapio() {
 }
 
 // função para modelar os dados no HTML (CARDS)
-
 function renderizarCardapio(lista) {
-  // limpa o contaner  antes de adicioner, vai servir mais tarde para catalogos
+  // limpa o container antes de adicionar
   container.innerHTML = '';
 
   const itensAleatorios = [...lista]
-    .sort(() => Math.random() -0.5)
+    .sort(() => Math.random() - 0.5)
     .slice(0, 45);
 
   // percorre cada item da lista usando .map() e junta tudo com .join('')
@@ -52,7 +52,7 @@ function renderizarCardapio(lista) {
           </div>
           <div class="d-flex flex-wrap align-items-center gap-2 mt-auto pt-1">
             <p class="preco fw-bold mb-0">R$ ${produto.price.toFixed(2).replace('.',',')}</p>
-            <button class="btn btn-sm rounded-pill px-3">+ Adicionar</button>
+            <button onclick="adicionarAoCarrinho('${produto.id}')" class="btn btn-sm rounded-pill px-3">+ Adicionar</button>
           </div>
         </div>
         <div class="card-img-box flex-shrink-0">
@@ -62,7 +62,7 @@ function renderizarCardapio(lista) {
     `;
   }).join('');
 
-  // injeta todo o html de umz vez dentro do container
+  // injeta todo o html de uma vez dentro do container
   container.innerHTML = htmlGerado;
 }
 
@@ -70,9 +70,9 @@ function renderizarCardapio(lista) {
 function filtrarCardapio() {
   const termo = inputBusca.value.toLowerCase().trim();
 
-  // se o campo estiver vazio, volta a mostrar os 45 itens aleatorios
+  // se o campo estiver vazio, volta a mostrar a lista completa (sorteando 45)
   if(termo === '') {
-    renderizarCardapio(itensAleatorios);
+    renderizarCardapio(todosProdutos);
     return;
   }
 

@@ -1,3 +1,5 @@
+@import url('https://fonts.cdnfonts.com/css/fantasy-2');
+
 /********************** COLORAÇÃO DE PEQUENOS DETALHES DA PAGINA ***************************/
 body {
     background-color: #FFF4DE;
@@ -192,7 +194,6 @@ footer button:hover {
 
 .busca-burguer .btn-buscar:hover {
   color: #000000;
-
 }
 
 #botao-whatsapp {

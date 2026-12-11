@@ -1,64 +1,70 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Burguer Pro</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.cdnfonts.com/css/fantasy-2" rel="stylesheet">
 </head>
 
-<style>
-@import url('https://fonts.cdnfonts.com/css/fantasy-2');
-</style>
-
 <body>
     <!-- HEADER -->
-     <header class="sticky-top">
+    <header class="sticky-top">
         <nav class="container navbar navbar-expand-lg">
             <div class="container-fluid">
                 <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
                     <img src="assets/logo.png" alt="Logo Burguer PRO" style="height: 60px;">
                    <span id="logo-text"> BURGUER PRO </span>
+                    <img src="assets/logo.png" alt="Logo Burguer PRO" style="height: 48px;">
+                    BURGUER PRO
                 </a>
 
-                <button class="btn btn-danger rounded-5" style="background-color: #C8201A;">
-                    <a class="nav-link" href="#">
-                        <i class="bi bi-bag-check-fill fs-5"></i>
-                        <span class="d-none d-sm-inline fw-semibold">Pedidos</span> <!-- ADICIONAR FUNCIONALIDADE MODAL OU PAGINA CARRINHO PEDIDOS-->
-                    </a>
+                <button class="btn btn-danger rounded-5 text-white d-flex align-items-center gap-2"
+                    style="background-color: #C8201A;" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#carrinhoOffcanvas" aria-controls="carrinhoOffcanvas">
+                    <i class="bi bi-bag-check-fill fs-5"></i>
+                    <span class="d-none d-sm-inline fw-semibold">Pedidos</span>
+                    <!-- Contador de itens (opcional, mas muito útil) -->
+                    <span id="contador-carrinho" class="badge bg-light text-dark rounded-pill">0</span>
                 </button>
             </div>
         </nav>
     </header>
 
-    <!-- MAIN --> 
+    <!-- MAIN -->
     <main class="container">
 
         <!-- seção introdução e promoção principal-->
         <section class="row mt-5 promocao-princ">
 
             <!-- div responsiva do h1 titulo e botões de contato e pedido-->
-            <div class="col-12 col-lg-6"> 
+            <div class="col-12 col-lg-6">
                 <div class="col-12 col-md-6">
                     <h1 class="display-4 fw-bold mb-4">Lanche <span>quentinho</span>, na hora.</h1>
                 </div>
-                    <p class="desc fw-semibold mb-4">Peça pelo WhatsApp e receba em casa <br> ou retire o no balcão.</p>
+                <p class="desc fw-semibold mb-4">Peça pelo WhatsApp e receba em casa <br> ou retire o no balcão.</p>
 
-                    <!-- botão para fazer pedido -->
+                <!-- botão para fazer pedido -->
                 <button class="btn rounded-pill button-pedido" style="background-color: #C8201A;">
-                    <a class="nav-link fw-semibold" href="https://wa.me" target="_blank" style="color: #FFFFFF;"><i class="bi bi-whatsapp"></i> Fazer pedido</a>
+                    <a class="nav-link fw-semibold" href="https://wa.me" target="_blank" style="color: #FFFFFF;"><i
+                            class="bi bi-whatsapp"></i> Fazer pedido</a>
                 </button>
             </div>
 
             <!-- div responsiva imagem da promoção principal do site -->
             <div id="carouselExampleIndicators" class="carousel slide col-12 col-lg-6 mt-3">
                 <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0"
+                        class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
                 </div>
                 <div class="carousel-inner rounded-5">
                     <div class="carousel-item active">
@@ -71,18 +77,20 @@
                         <img src="assets/promocao3.jpg" class="d-block w-100" alt="Promoção duplo smash burguer 19,90">
                     </div>
                 </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+                    data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Previous</span>
                 </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+                    data-bs-slide="next">
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Next</span>
                 </button>
             </div>
         </section>
 
-<hr class="mt-5">
+        <hr class="mt-5">
 
         <!-- SECTION DESTAQUES FAVORITOS -->
         <section class="catalogo-section">
@@ -91,12 +99,14 @@
             <div id="lista-produtos" class="lista-produtos"></div>
         </section>
 
-            <!--ADICIONAR PEQUENO MENU PARA CATALOGO -->
+        <!--ADICIONAR PEQUENO MENU PARA CATALOGO -->
         <section class="cardapio-section">
             <h2 class="mt-5 mb-5" style="color: #2A170F">Cardápio</h2>
             <div class="input-group busca-burguer shadow-sm rounded-pill mb-3" style="max-width: 350px; width: 100%;">
-                <input placeholder="Buscar lanche..." type="text" class="form-control" id="campo-busca" aria-label="Buscar lanche" aria-describedby="button-addon">
-                <button class="btn btn-buscar theme-secondary input-group-btn" type="button" id="button-addon"><i class="bi bi-search"></i></button>
+                <input placeholder="Buscar lanche..." type="text" class="form-control" id="campo-busca"
+                    aria-label="Buscar lanche" aria-describedby="button-addon">
+                <button class="btn btn-buscar theme-secondary input-group-btn" type="button" id="button-addon"><i
+                        class="bi bi-search"></i></button>
             </div>
             <!-- O JS vai injetar os cards aqui dentro -->
             <div id="lista-cardapio" class="lista-cardapio"></div>
@@ -104,9 +114,8 @@
 
     </main>
 
-
     <!-- FOOTER -->
-     <footer class="p-4 mt-5">
+    <footer class="p-4 mt-5">
         <div class="container">
             <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between">
                 <div class="d-flex flex-column text-start me-auto">
@@ -129,10 +138,53 @@
 
         
      </footer>
+            <div class="d-flex flex-column align-items-center text-center">
+                <h2 class="fw-bold mb-4">Bateu a fome?</h2>
+                <small class="mb-4 fw-semibold">Aberto das 09h ás 00h <br> Rua Algodão Branco, nº 123, Bairro
+                    Goloseimas</small>
+                <button class="btn rounded-pill mb-5">
+                    <a class="nav-link fw-semibold" href="#">Pedir no WhatsApp</a>
+                </button>
+                <small>Burguer Pro - 2026. Todos os direitos reservados</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GAVETA LATERAL DO CARRINHO (BOOTSTRAP OFFCANVAS) -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="carrinhoOffcanvas" aria-labelledby="carrinhoOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold" id="carrinhoOffcanvasLabel">
+            <i class="bi bi-bag-check-fill text-danger me-2"></i>Seu Pedido
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+    </div>
+    
+    <!-- Onde os lanches adicionados vão aparecer -->
+    <div class="offcanvas-body d-flex flex-column justify-content-between">
+        <div id="itens-carrinho">
+            <p class="text-muted text-center mt-5">Seu carrinho está vazio.</p>
+        </div>
+
+        <!-- Rodapé do carrinho com Total e Botão WhatsApp -->
+        <div class="border-top pt-3 mt-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="fs-5 fw-semibold">Total:</span>
+                <span class="fs-4 fw-bold text-success">R$ <span id="valor-total">0,00</span></span>
+            </div>
+            <button id="btn-finalizar-whatsapp" class="btn btn-success w-100 rounded-pill py-2 fw-semibold">
+                <i class="bi bi-whatsapp me-2"></i>Enviar Pedido no WhatsApp
+            </button>
+        </div>
+    </div>
+</div> 
+
 
     <script type="module" src="favoritos.js"></script>
     <script type="module" src="cardapio.js"></script>
     <script src="script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
 </body>
+
 </html>
