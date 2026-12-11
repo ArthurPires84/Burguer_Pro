@@ -60,15 +60,15 @@ function atualizarInterfaceCarrinho() {
         quantidadeTotal += item.quantidade;
 
         containerItens.innerHTML += `
-            <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
-                <div class="d-flex align-items-center gap-2">
-                    <img src="${item.thumbnail}" alt="${item.title}" class="rounded-3" style="width: 50px; height: 50px; object-fit: cover;">
+            <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3 gap-2">
+                <div class="d-flex align-items-center flex-grow-1 overflow-hidden gap-2">
+                    <img src="${item.thumbnail}" alt="${item.title}" class="rounded-3 flex-shrink-0" style="width: 50px; height: 50px; object-fit: cover;">
                     <div>
-                        <h6 class="mb-0 fw-bold">${item.title}</h6>
+                        <h6 class="mb-0 fw-bold text-truncate">${item.title}</h6>
                         <small class="text-muted">${item.quantidade}x R$ ${item.price.toFixed(2).replace('.', ',')}</small>
                     </div>
                 </div>
-                <div class="d-flex align-items-center gap-1">
+                <div class="d-flex align-items-center flex-shrink-0 gap-1">
                     <button onclick="alterarQuantidade('${item.id}', -1)" class="btn btn-sm btn-outline-secondary rounded-circle px-2 py-0">-</button>
                     <span class="fw-semibold px-1">${item.quantidade}</span>
                     <button onclick="alterarQuantidade('${item.id}', 1)" class="btn btn-sm btn-outline-secondary rounded-circle px-2 py-0">+</button>
@@ -119,7 +119,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Substitua pelo número real da lanchonete (55 + DDD + Número)
             const telefone = '5551999999999'; 
-            const url = `https://wa.me{telefone}?text=${encodeURIComponent(mensagem)}`;
+            const url = `https://wa.me/{telefone}?text=${encodeURIComponent(mensagem)}`;
             window.open(url, '_blank');
         });
     }

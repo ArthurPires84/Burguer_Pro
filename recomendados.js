@@ -45,7 +45,7 @@ function renderizarProdutos(lista) {
           </div>
           <div class="d-flex flex-wrap align-items-center gap-2 mt-auto pt-1">
             <p class="preco fw-bold mb-0">R$ ${produto.price.toFixed(2)}</p>
-            <button class="btn btn-sm rounded-pill px-3">+ Adicionar</button>
+            <button onclick="adicionarAoCarrinho('${produto.id}')" class="btn btn-sm rounded-pill px-3">+ Adicionar</button>
           </div>
         </div>
         <div class="card-img-box flex-shrink-0">

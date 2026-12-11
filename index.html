@@ -19,7 +19,7 @@
             <div class="container-fluid">
                 <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="index.html">
                     <img src="assets/logo.png" alt="Logo Burguer PRO" style="height: 60px;">
-                   <span id="logo-text"> BURGUER PRO </span>
+                   <span class="logo-text">BURGUER PRO</span>
                 </a>
 
                 <button class="btn btn-danger rounded-5 text-white d-flex align-items-center gap-2"
@@ -33,6 +33,34 @@
             </div>
         </nav>
     </header>
+
+    <!-- GAVETA LATERAL DO CARRINHO -->
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="carrinhoOffcanvas" aria-labelledby="carrinhoOffcanvasLabel">
+            <div class="offcanvas-header border-bottom">
+                <h5 class="offcanvas-title fw-bold" id="carrinhoOffcanvasLabel">
+                    <i class="bi bi-bag-check-fill text-danger me-2"></i>Seu Pedido
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+            </div>
+            
+            <!-- Onde os lanches adicionados vão aparecer -->
+            <div class="offcanvas-body d-flex overflow-x-hidden overflow-y-auto flex-column justify-content-between">
+                <div id="itens-carrinho" class="flex-grow-1 overflow-y-auto">
+                    <p class="text-muted text-center mt-5">Seu carrinho está vazio.</p>
+                </div>
+
+                <!-- Rodapé do carrinho com Total e Botão WhatsApp -->
+                <div class="border-top pt-3 mt-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="fs-5 fw-semibold">Total:</span>
+                        <span class="fs-4 fw-bold text-success">R$ <span id="valor-total">0,00</span></span>
+                    </div>
+                    <button id="btn-finalizar-whatsapp" class="btn btn-success w-100 rounded-pill py-2 fw-semibold">
+                        Realizar Pagamento
+                    </button>
+                </div>
+            </div>
+        </div>
 
     <!-- MAIN -->
     <main class="container">
@@ -48,7 +76,7 @@
                 <p class="desc fw-semibold mb-4">Peça pelo WhatsApp e receba em casa <br> ou retire o no balcão.</p>
 
                 <!-- botão para fazer pedido -->
-                <button class="btn rounded-pill button-pedido" style="background-color: #C8201A;">
+                <button class="btn btn-success rounded-pill ">
                     <a class="nav-link fw-semibold" href="https://wa.me" target="_blank" style="color: #FFFFFF;"><i
                             class="bi bi-whatsapp"></i> Fazer pedido</a>
                 </button>
@@ -132,52 +160,25 @@
     <!-- FOOTER -->
     <footer class="p-4 mt-5">
         <div class="container">
-            <div class="d-flex flex-column flex-lg-row align-items-center justify-content-between">
-                <div class="d-flex flex-column text-start me-auto">
+            <div class="row">
+                <div class="d-flex flex-column text-start col-12 col-lg-6">
                     <h2 class="fw-bold mb-3 text-light">Bateu a fome?</h2>
                     <h4 class="fst-italic text-light">Faça seu pedido agora mesmo!</h4>
                     <small class="mb-4 text-light fw-semibold">Aberto das 09h ás 00h</small>
-                    <button class="btn rounded-pill mb-5">
-                        <a id="botao-whatsapp" class="nav-link fw-semibold " href="#">Pedir no WhatsApp</a>
+                    <button class="btn align-self-start col-lg-4 col-xl-6 col-xxl-6 rounded-pill">
+                        <a id="botao-whatsapp" class="nav-link fw-semibold" href="#">Pedir no WhatsApp</a>
                     </button>
                 </div>
-                <div class=" ms-auto w-50 pt-4 ">
-                  <iframe width="750px" height="300px" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.4694848652316!2d-51.20652672370296!3d-30.052074331631104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x951979007e59e43b%3A0x826cb7ccece9866b!2zMcK6IEJJTQ!5e0!3m2!1spt-BR!2sbr!4v1797015605487!5m2!1spt-BR!2sbr"d style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <div class="col-12 col-lg-6 mt-4 mt-lg-3">
+                    <iframe class="w-100" height="300px" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.4694848652316!2d-51.20652672370296!3d-30.052074331631104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x951979007e59e43b%3A0x826cb7ccece9866b!2zMcK6IEJJTQ!5e0!3m2!1spt-BR!2sbr!4v1797015605487!5m2!1spt-BR!2sbr"style="border:0;" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
                <hr>
             </div>
-            <div class="text-center mt-4">
+            <div class="text-center mt-3">
                 <small class="text-light">Burguer Pro - 2026. Todos os direitos reservados</small>
             </div>
         </div>
-
-    <!-- GAVETA LATERAL DO CARRINHO (BOOTSTRAP OFFCANVAS) -->
-<div class="offcanvas offcanvas-end" tabindex="-1" id="carrinhoOffcanvas" aria-labelledby="carrinhoOffcanvasLabel">
-    <div class="offcanvas-header border-bottom">
-        <h5 class="offcanvas-title fw-bold" id="carrinhoOffcanvasLabel">
-            <i class="bi bi-bag-check-fill text-danger me-2"></i>Seu Pedido
-        </h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
-    </div>
-    
-    <!-- Onde os lanches adicionados vão aparecer -->
-    <div class="offcanvas-body d-flex flex-column justify-content-between">
-        <div id="itens-carrinho">
-            <p class="text-muted text-center mt-5">Seu carrinho está vazio.</p>
-        </div>
-
-        <!-- Rodapé do carrinho com Total e Botão WhatsApp -->
-        <div class="border-top pt-3 mt-3">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <span class="fs-5 fw-semibold">Total:</span>
-                <span class="fs-4 fw-bold text-success">R$ <span id="valor-total">0,00</span></span>
-            </div>
-            <button id="btn-finalizar-whatsapp" class="btn btn-success w-100 rounded-pill py-2 fw-semibold">
-                <i class="bi bi-whatsapp me-2"></i>Enviar Pedido no WhatsApp
-            </button>
-        </div>
-    </div>
-</div> 
+    </footer>
 
 
     <script type="module" src="recomendados.js"></script>

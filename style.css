@@ -10,7 +10,7 @@ header {
 }
 
 /******Tamanho e estilo do logo da pagina******/
-#logo-text {
+.logo-text {
     font-family: 'Fantasy', sans-serif;
     font-size: 2rem;
     color: #FFFFFF;
@@ -31,10 +31,6 @@ h1 span {
 
 .desc {
     color: #6B4F40;
-}
-
-.promocao-princ .button-pedido a:hover {
-    color: #000000 !important;
 }
 
 .btn-categorias {
@@ -59,21 +55,6 @@ h1 span {
 #lista-categorias .dropdown-item:hover {
   background-color: #FFC531 !important;
   color: #000000;
-}
-
-/********************** FOOTER ***************************/
-
-footer {
-    background-color: #C8201A;
-
-}
-
-footer button {
-    background-color: #FFC531 !important;
-}
-
-footer button:hover {
-    background-color: #f3b310 !important;
 }
 
 /********************** MODULAÇÃO DOS CARDS EM FAVORITOS E CARDAPIO ***************************/
@@ -220,6 +201,17 @@ footer button:hover {
   color: #000000;
 }
 
-#botao-whatsapp {
-  margin-left: auto !important;
+/********************** FOOTER ***************************/
+
+footer {
+    background-color: #C8201A;
+
+}
+
+footer button {
+    background-color: #FFC531 !important;
+}
+
+footer button:hover {
+    background-color: #f3b310 !important;
 }
