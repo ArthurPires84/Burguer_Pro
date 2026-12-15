@@ -55,9 +55,28 @@
                         <span class="fs-5 fw-semibold">Total:</span>
                         <span class="fs-4 fw-bold text-success">R$ <span id="valor-total">0,00</span></span>
                     </div>
-                    <button id="btn-finalizar-whatsapp" class="btn btn-success w-100 rounded-pill py-2 fw-semibold">
+
+                    <!-- abre o modal de pagamento logo em baixo -->
+                    <button id="btn-pagar" type="button" class="btn btn-success w-100 rounded-pill py-2 fw-semibold">   
                         Realizar Pagamento
                     </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- modal de pagamento pelo botão logo acima -->
+        <div class="modal fade" id="modal-pagamento" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content"> 
+                    <div class="modal-header" style="background-color: #C8201A;">
+                        <h5 class="modal-title text-light">Realize o pagamento via PIX QR Code</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+
+                    <!-- aqui a api do qr-code entra em cena -->
+                    <div class="modal-body text-center">
+                        <img id="img-qrcode" src="" alt="QR Code Pix"/>
+                    </div>
                 </div>
             </div>
         </div>
@@ -180,14 +199,12 @@
         </div>
     </footer>
 
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
     <script type="module" src="recomendados.js"></script>
     <script type="module" src="favoritos.js"></script>
     <script type="module" src="cardapio.js"></script>
     <script src="script.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-        crossorigin="anonymous"></script>
 </body>
-
 </html>

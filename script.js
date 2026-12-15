@@ -95,32 +95,40 @@ function alterarQuantidade(idProduto, delta) {
     atualizarInterfaceCarrinho();
 }
 
-// 4. Monta o resumo do pedido e abre o WhatsApp ao clicar em "Enviar Pedido"
+// 4. Gera o QR Code e abre o modal de pagamento
 document.addEventListener('DOMContentLoaded', () => {
-    const btnWhatsapp = document.getElementById('btn-finalizar-whatsapp');
-    
-    if (btnWhatsapp) {
-        btnWhatsapp.addEventListener('click', () => {
-            if (carrinho.length === 0) {
-                alert('Adicione pelo menos um lanche ao carrinho!');
-                return;
-            }
+    const btnPagar = document.getElementById('btn-pagar');
+    const imgQrCode = document.getElementById('img-qrcode');
+    const elementoModal = document.getElementById('modal-pagamento');
+    const elementoGaveta = document.getElementById('carrinhoOffcanvas');
 
-            let mensagem = 'Olá, Burguer Pro! Gostaria de fazer o seguinte pedido:\n\n';
-            let total = 0;
+    if (!btnPagar || !imgQrCode || !elementoModal) return;
 
-            carrinho.forEach(item => {
-                const subtotal = item.price * item.quantidade;
-                total += subtotal;
-                mensagem += `• ${item.quantidade}x ${item.title} - R$ ${subtotal.toFixed(2).replace('.', ',')}\n`;
-            });
+    btnPagar.addEventListener('click', () => {
+        if (carrinho.length === 0) {
+            alert('Seu carrinho está vazio!');
+            return;
+        }
 
-            mensagem += `\n*Total: R$ ${total.toFixed(2).replace('.', ',')}*`;
+        const total = carrinho
+            .reduce((soma, item) => soma + (item.price * item.quantidade), 0)
+            .toFixed(2);
 
-            // Substitua pelo número real da lanchonete (55 + DDD + Número)
-            const telefone = '5551999999999'; 
-            const url = `https://wa.me/{telefone}?text=${encodeURIComponent(mensagem)}`;
-            window.open(url, '_blank');
-        });
-    }
+        const textoPix = encodeURIComponent(`Burguer PRO - Total R$ ${total}`);
+        
+        // URL corrigida e completa da API
+        imgQrCode.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Pix`;
+
+        const modal = bootstrap.Modal.getOrCreateInstance(elementoModal);
+        const gaveta = bootstrap.Offcanvas.getInstance(elementoGaveta);
+
+        if (gaveta && elementoGaveta.classList.contains('show')) {
+            elementoGaveta.addEventListener('hidden.bs.offcanvas', () => {
+                modal.show();
+            }, { once: true });
+            gaveta.hide();
+        } else {
+            modal.show();
+        }
+    });
 });
