@@ -27,8 +27,8 @@ Projeto de um site de venda de uma lancheria, um protótipo de e-commerce que po
 - **QR Code API** → geração do código de pagamento  
 
 ### Outras ferramentas  
-- **GitHub** → controle de versão e hospedagem do repositório  
-- **JEST** → Testes para o site.
+- **GitHub** → controle de versão e hospedagem do repositório 
+- **Cypress** → Aplica Testes em funções da página
 
 ---
 
@@ -36,6 +36,7 @@ Projeto de um site de venda de uma lancheria, um protótipo de e-commerce que po
 - Criar um site funcional que permita **buscar, filtrar, comprar e pagar por produtos online**.  
 - Utilizar **APIs externas e internas** para enriquecer a experiência do usuário.  
 - Aplicar boas práticas de organização de código front-end, responsividade com Bootstrap 5 e versionamento com Git. 
+- Utilizar testes para garantir o bom funcionamento do site.
 
 ---
 
@@ -54,4 +55,4 @@ O projeto nasceu da pura necessidade de prática e do interesse em **explorar co
    Execute o index.html
    ```
 
-   ### Você pode acessar o projeto pelo link [Burguer PRO]()
+   ### Você pode acessar o projeto pelo link [burguerspros.vercel.app/]() 
