@@ -1,5 +1,5 @@
 # Burguer PRO
-Projeto de um site de venda de uma lancheria, um protótipo de e-commerce que pode ser ajustado para qualquer comercio que deseja vender online.
+Projeto de um site de venda de uma Hamburgueria, um protótipo de e-commerce que pode ser ajustado para qualquer comercio que deseja vender online.
 
 ---
 
@@ -24,7 +24,8 @@ Projeto de um site de venda de uma lancheria, um protótipo de e-commerce que po
 - **Bootstrap Icons / Font Awesome** → Ícones para o carrinho, busca e elementos de navegação.
 
 ### Backend / Integrações   
-- **QR Code API** → geração do código de pagamento  
+- **QR Code API** → geração do código de pagamento → api.qrserver.com 
+- **API dos Produtos** → gera os produtos nos cards
 
 ### Outras ferramentas  
 - **GitHub** → controle de versão e hospedagem do repositório 
@@ -53,6 +54,6 @@ O projeto nasceu da pura necessidade de prática e do interesse em **explorar co
    cd nome-pasta
 
    Execute o index.html
-   ```
+
 
    ### Você pode acessar o projeto pelo link [burguerspros.vercel.app/]() 
