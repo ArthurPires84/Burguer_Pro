@@ -1,0 +1,24 @@
+{
+  "name": "burguer_pro",
+  "version": "1.0.0",
+  "description": "Projeto de um site de venda de uma lancheria, um protótipo de e-commerce que pode ser ajustado para qualquer comercio que deseja vender online.",
+  "main": "cardapio.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArthurPires84/Burguer_Pro.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ArthurPires84/Burguer_Pro/issues"
+  },
+  "homepage": "https://github.com/ArthurPires84/Burguer_Pro#readme",
+  "devDependencies": {
+    "cypress": "^16.5.1"
+  }
+}
