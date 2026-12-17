@@ -29,7 +29,7 @@ Projeto de um site de venda de uma Hamburgueria, um protótipo de e-commerce que
 
 ### Outras ferramentas  
 - **GitHub** → controle de versão e hospedagem do repositório 
-- **Cypress** → Aplica Testes em funções da página
+- **Cypress** → Aplica Testes em funcionalidades da página
 
 ---
 
@@ -49,7 +49,7 @@ O projeto nasceu da pura necessidade de prática e do interesse em **explorar co
 ## 🚀 Como Executar o Projeto  
 1. Clone este repositório:  
    ```bash
-   git clone 
+   git clone https://github.com/ArthurPires84/Burguer_Pro.git
 
    cd nome-pasta
 
